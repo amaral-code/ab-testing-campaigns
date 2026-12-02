@@ -16,7 +16,7 @@ O marketing quer trocar o e-mail que convida o lead para uma demo. O jeito comum
 | --- | --- | --- |
 | Base | 6.347 leads não convertidos; 9,45% pedem demo hoje. Demo vale R$ 12.906 (quem pede converte 46,4% contra 16,5%, e o LTV de um cliente novo é R$ 126.950) | `experimento/base.py` |
 | Desenho | tamanho de amostra e menor efeito detectável (statsmodels), conferidos pela fórmula clássica | `experimento/desenho.py` |
-| Plano | métrica, amostra, prazo, regra de parada e regra de decisão escritos **antes** do envio | [`docs/plano-do-experimento.md`](docs/plano-do-experimento.md) |
+| Plano | modelo com métrica, amostra, prazo, regra de parada e de decisão, para fixar antes de um envio real (não é pré-registro: foi escrito depois das simulações) | [`docs/plano-do-experimento.md`](docs/plano-do-experimento.md) |
 | Análise | teste z de duas proporções, intervalo de Newcombe e decisão pela ponta do intervalo | `experimento/analise.py` |
 | Erros comuns | testes A/A olhados todo dia; o mesmo efeito com amostras de 150 a 3.173 por grupo | `experimento/simulacao.py` |
 
@@ -45,7 +45,7 @@ O ponto central (+44%) passou longe do efeito verdadeiro (+25%); o intervalo, n�
 **Decisões de negócio:**
 
 1. **Testar só mudança grande, ou no topo do funil.** Com 6.347 leads, só aparece efeito de +23% ou mais. Mudança pequena de texto vai para abertura e clique, com mais eventos.
-2. **Plano escrito antes e regra de parada fixa.** Sem isso, um em cada quatro "vencedores" é acaso.
+2. **Fixar o plano e a regra de parada antes do envio.** Olhando todo dia sem regra, mais de um em cada quatro testes **sem efeito nenhum** ganha um vencedor falso.
 3. **Decidir pelo intervalo, não pelo ponto central.** Adotar só com o intervalo inteiro acima de zero, e estimar o ganho pela ponta de baixo.
 
 **Limite:** o valor de uma demo supõe que a demo causa a diferença de conversão (46,4% contra 16,5%). Parte dela é seleção (quem pede demo já estava mais perto de comprar), então o valor em reais é um teto.
@@ -87,7 +87,7 @@ Design and analysis of an email A/B test for NovaTech, a fictional B2B SaaS: **s
 
 **Problem.** Marketing wants to change the demo-invitation email. The usual approach is a few hundred leads per arm, a daily look at the dashboard, and keeping whichever version is ahead once it turns "significant". Nobody knew how many leads a test needs, when it may stop, or what a win is worth.
 
-**Solution.** Real base from the data generator: 6,347 unconverted leads, 9.45% demo-request rate, R$ 12,906 per extra demo. Sample size with statsmodels, checked against the textbook formula; a pre-registered plan; two-proportion z-test with a Newcombe interval; decision on the interval's lower bound. The send itself is simulated on the real leads with a declared true effect (+25%), so the analysis can be checked against the truth.
+**Solution.** Real base from the data generator: 6,347 unconverted leads, 9.45% demo-request rate, R$ 12,906 per extra demo. Sample size with statsmodels, checked against the textbook formula; a plan template (not a pre-registration: it was written after the simulations); two-proportion z-test with a Newcombe interval; decision on the interval's lower bound. The send itself is simulated on the real leads with a declared true effect (+25%), so the analysis can be checked against the truth.
 
 **Result.** The whole base only detects effects of **+22.8% or more** (+10% would need five times the base). The experiment: B 12.38% vs A 8.60%, **+3.78 points, 95% CI 2.27 to 5.29**, adopt B. **Peeking daily turns a 5% error into 27.8%**; an O'Brien-Fleming boundary brings it back to 5.1% at almost no power cost. **With 300 leads per arm, power is 15.7%**, and significant results overstate the effect 3.4 times. Limit: the value per demo assumes the demo causes the conversion gap, so it is an upper bound.
 

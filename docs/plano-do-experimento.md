@@ -1,7 +1,9 @@
-# Plano do experimento (escrito antes do envio)
+# Plano do experimento (modelo)
 
-O plano existe para uma coisa: nada aqui muda depois que o primeiro e-mail sai. Mudar a métrica, o
-prazo ou a regra de parada depois de ver o resultado é o erro que este projeto mede.
+**Este documento não é um pré-registro.** Foi escrito depois das simulações: a constante da regra de
+parada e o exemplo do fim vêm delas. Ele é o modelo do que precisa estar fixado antes de um envio de
+verdade. Mudar a métrica, o prazo ou a regra de parada depois de ver o resultado é o erro que o
+projeto mede.
 
 | Item | Decisão |
 | --- | --- |
