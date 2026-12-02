@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   pull_request:
+  # rodar à mão (Actions > CI > Run workflow): o push que cria o repositório não dispara workflow
+  workflow_dispatch:
 
 jobs:
   # lint antes de tudo: erro de import ou variável indefinida quebra aqui
