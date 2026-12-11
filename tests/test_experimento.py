@@ -113,3 +113,11 @@ def test_plano_tem_a_regra_de_parada_calculada(b):
     plano = (RAIZ / "docs/plano-do-experimento.md").read_text(encoding="utf-8")
     c = S.fronteira_obf(b.taxa_demo, len(b.leads))
     assert f"{c:.3f}".replace(".", ",") in plano and "6.347" in plano and "2.664" in plano
+
+
+@pytest.mark.xfail(strict=True, reason="achado: valor da demo pela diferença crua e com o LTV antigo do projeto 12")
+def test_valor_da_demo_e_causal_e_usa_o_ltv_atual(b):
+    # a diferença crua (29,9 pontos) mistura a demo com o interesse do lead; ajustada pelos sinais gravados, 24,7
+    # (a verdade do gerador é 23,7). O LTV do projeto 12 v1.2.0 é R$ 109.634, com horizonte de 10 anos
+    assert round(b.efeito_da_demo, 3) == 0.247
+    assert round(b.valor_por_demo) == round(b.efeito_da_demo * b.conta_vira_cliente * 109_634)
