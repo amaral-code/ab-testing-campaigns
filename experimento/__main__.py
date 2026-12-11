@@ -31,8 +31,12 @@ def resultados_md() -> str:
               f"- {br(n)} leads ainda não convertidos recebem a campanha; hoje {pct(p0, 2)} pedem demo.",
               f"- Quem pede demo converte {pct(b.conversao_com_demo)}; quem não pede, {pct(b.conversao_sem_demo)}. "
               f"{pct(b.conta_vira_cliente)} das contas assinam, e o LTV de um cliente novo é R$ {br(LTV_CLIENTE)} "
-              "(projeto 12).",
-              f"- Valor de uma demo a mais: R$ {br(b.valor_por_demo)}.", "",
+              "(projeto 12 v1.2.0, horizonte de 10 anos).",
+              f"- A diferença crua ({br(100 * (b.conversao_com_demo - b.conversao_sem_demo), 1)} pontos) mistura a demo com o interesse do "
+              f"lead. Descontado o interesse pelos sinais gravados (regressão logística), a demo muda a conversão em "
+              f"{br(100 * b.efeito_da_demo, 1)} pontos.",
+              f"- Valor de uma demo a mais: {pct(b.efeito_da_demo)} × {pct(b.conta_vira_cliente)} × LTV = "
+              f"R$ {br(b.valor_por_demo)}.", "",
               "## Desenho (80% de poder, 5% de significância, bicaudal)", "",
               "| Aumento | Taxa de B | Por grupo | Total | Cabe na base |", "| ---: | ---: | ---: | ---: | :---: |"]
     for _, c in D.cenarios(p0, n).iterrows():

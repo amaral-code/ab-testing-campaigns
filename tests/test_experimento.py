@@ -23,7 +23,7 @@ def test_base_real_do_gerador(b):
     assert len(b.leads) == 6347 and b.leads["lead_id"].is_unique
     assert round(b.taxa_demo, 4) == 0.0945
     assert round(b.conversao_com_demo, 3) == 0.464 and round(b.conversao_sem_demo, 3) == 0.165
-    assert round(b.valor_por_demo) == 12_906
+    assert round(b.valor_por_demo) == 9_200
 
 
 # ---------- desenho ----------
@@ -115,7 +115,6 @@ def test_plano_tem_a_regra_de_parada_calculada(b):
     assert f"{c:.3f}".replace(".", ",") in plano and "6.347" in plano and "2.664" in plano
 
 
-@pytest.mark.xfail(strict=True, reason="achado: valor da demo pela diferença crua e com o LTV antigo do projeto 12")
 def test_valor_da_demo_e_causal_e_usa_o_ltv_atual(b):
     # a diferença crua (29,9 pontos) mistura a demo com o interesse do lead; ajustada pelos sinais gravados, 24,7
     # (a verdade do gerador é 23,7). O LTV do projeto 12 v1.2.0 é R$ 109.634, com horizonte de 10 anos

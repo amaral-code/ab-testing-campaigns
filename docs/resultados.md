@@ -1,12 +1,13 @@
 # Resultados
 
-Gerado por `python -m experimento relatorio` em 02/12/2026, com os leads do gerador v1.1.1.
+Gerado por `python -m experimento relatorio` em 10/12/2026, com os leads do gerador v1.1.1.
 
 ## Base
 
 - 6.347 leads ainda não convertidos recebem a campanha; hoje 9,45% pedem demo.
-- Quem pede demo converte 46,4%; quem não pede, 16,5%. 34,0% das contas assinam, e o LTV de um cliente novo é R$ 126.950 (projeto 12).
-- Valor de uma demo a mais: R$ 12.906.
+- Quem pede demo converte 46,4%; quem não pede, 16,5%. 34,0% das contas assinam, e o LTV de um cliente novo é R$ 109.634 (projeto 12 v1.2.0, horizonte de 10 anos).
+- A diferença crua (29,9 pontos) mistura a demo com o interesse do lead. Descontado o interesse pelos sinais gravados (regressão logística), a demo muda a conversão em 24,7 pontos.
+- Valor de uma demo a mais: 24,7% × 34,0% × LTV = R$ 9.200.
 
 ## Desenho (80% de poder, 5% de significância, bicaudal)
 
@@ -33,7 +34,7 @@ Efeito verdadeiro na simulação: +25% (de 9,45% para 11,82%). Semente 13.
 
 - Diferença: +3,78 p.p. (+43,9%), IC 95% de 2,27 a 5,29 p.p.
 - z = 4,91, p-valor = 9,1e-07.
-- Por 1.000 leads: 37,8 demos a mais, de R$ 293.346 a R$ 682.351 (central R$ 487.571).
+- Por 1.000 leads: 37,8 demos a mais, de R$ 209.117 a R$ 486.427 (central R$ 347.574).
 - Decisão: **adotar a versão B**.
 
 ## Erro 1: espiar o resultado

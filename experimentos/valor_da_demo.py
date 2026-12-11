@@ -16,21 +16,12 @@ from pathlib import Path
 import novatech.leads as NL
 import numpy as np
 import pandas as pd
-import statsmodels.formula.api as smf
 from novatech.config import Config
 from novatech.generate import generate
 
 RAIZ = Path(__file__).resolve().parents[1]
-SINAIS = ("C(industry) + C(company_size) + C(seniority) + C(channel) + np.minimum(page_views, 20)"
-          " + np.minimum(email_opens, 10) + attended_webinar")
-
-
-def efeito_ajustado(leads: pd.DataFrame) -> float:
-    """Efeito médio de ligar a demo nos leads que não pediram, por regressão logística com os sinais gravados."""
-    df = leads.assign(convertido=(leads["status"] == "convertido").astype(int))
-    m = smf.logit(f"convertido ~ requested_demo + {SINAIS}", data=df).fit(disp=0)
-    sem = df[df["requested_demo"] == 0]
-    return float((m.predict(sem.assign(requested_demo=1)) - m.predict(sem)).mean())
+sys.path.insert(0, str(RAIZ))
+from experimento.base import efeito_ajustado  # noqa: E402
 
 
 def verdade(leads: pd.DataFrame) -> pd.Series:
